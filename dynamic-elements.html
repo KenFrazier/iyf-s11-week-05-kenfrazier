@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Element Creator</title>
+</head>
+<body>
+  <button id="addBtn">Add Paragraph</button>
+  <div id="container"></div>
+
+  <script>
+    const addBtn = document.getElementById("addBtn");
+    const container = document.getElementById("container");
+    let paragraphCount = 0;
+
+    addBtn.addEventListener("click", () => {
+      paragraphCount++;
+
+      // Create the paragraph
+      const p = document.createElement("p");
+      p.textContent = `Paragraph #${paragraphCount}`;
+
+      // Create the delete button
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.addEventListener("click", () => {
+        p.remove();
+      });
+
+      // Put the delete button inside the paragraph (or beside it)
+      p.appendChild(deleteBtn);
+
+      container.appendChild(p);
+    });
+  </script>
+</body>
+</html>
